@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIONYX - Advanced Algorithm Training & System Design Platform</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <meta name="description"
+        content="The elite engineering preparation platform for mastering complex algorithms, data structures, and software architecture. Advanced curriculum for senior engineering roles.">
+
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Theme CSS -->
+    <link rel="stylesheet" href="css/theme.css">
+
+    <style>
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content {
+            animation: slideInLeft 1s ease-out;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(236, 72, 153, 0.2));
+            border: 1px solid var(--border);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero-badge i {
+            color: var(--primary);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .hero h1 .gradient-text {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+
+        .hero-features {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 0.8s ease-out 0.8s both;
+        }
+
+        .hero-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        .hero-feature i {
+            color: var(--success);
+            font-size: 1.2rem;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 1s both;
+        }
+
+        .hero-cta .btn {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            animation: fadeInUp 0.8s ease-out 1.2s both;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-visual {
+            position: relative;
+            animation: slideInRight 1s ease-out 0.3s both;
+        }
+
+        .hero-image-container {
+            position: relative;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Hero Slider */
+        .hero-slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            opacity: 0.1;
+            filter: grayscale(100%) contrast(120%);
+            animation: slideBG 60s linear infinite;
+            pointer-events: none;
+        }
+
+        .slider-img {
+            min-width: 500px;
+            height: 100%;
+            border-radius: var(--radius-xl);
+            object-fit: cover;
+        }
+
+        @keyframes slideBG {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .floating-card {
+            position: absolute;
+            background: var(--surface-elevated);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-lg);
+            backdrop-filter: blur(10px);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .floating-card-1 {
+            top: 10%;
+            right: -10%;
+            animation-delay: 0.5s;
+        }
+
+        .floating-card-2 {
+            bottom: 15%;
+            left: -10%;
+            animation-delay: 1s;
+        }
+
+        .floating-card h4 {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .floating-card p {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(236, 72, 153, 0.2));
+            border: 1px solid var(--border);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .section-description {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            transition: all var(--transition-base);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform var(--transition-base);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--border-hover);
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--glow-primary);
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .feature-list li i {
+            color: var(--success);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.05), rgba(236, 72, 153, 0.05));
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            transition: all var(--transition-base);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin: 0 auto 1.5rem;
+            box-shadow: var(--glow-primary);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .cta-container {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: var(--radius-xl);
+            padding: 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .cta-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="white" opacity="0.1"/></svg>');
+            opacity: 0.3;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-container h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .cta-container p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-buttons .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--primary);
+            border: none;
+        }
+
+        .btn-white:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            padding: 3rem 0 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: var(--surface-elevated);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            transition: all var(--transition-base);
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .footer-section h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color var(--transition-base);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .footer-brand {
+                grid-column: span 2;
+                text-align: center;
+            }
+
+            .footer-social {
+                justify-content: center;
+            }
+
+            .cta-container {
+                padding: 3rem 2rem;
+            }
+
+        }
+
+        /* Roadmap Section */
+        .roadmap-section {
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .roadmap-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .roadmap-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 0;
+        }
+
+        /* Vertical Line */
+        .roadmap-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, transparent, var(--primary), var(--secondary), transparent);
+            transform: translateX(-50%);
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.5);
+        }
+
+        .roadmap-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 100px;
+            position: relative;
+        }
+
+        .roadmap-item:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Node on the line */
+        .roadmap-node {
+            position: absolute;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            background: var(--background);
+            border: 3px solid var(--secondary);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            box-shadow: 0 0 15px var(--secondary);
+        }
+
+        .roadmap-content {
+            width: 450px;
+            min-height: 250px;
+            padding: 40px;
+            background: rgba(26, 26, 36, 0.8);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            backdrop-filter: blur(20px);
+            position: relative;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .roadmap-content:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: var(--glow-primary);
+        }
+
+        .roadmap-content h3 {
+            font-size: 1.8rem;
+            color: var(--text-primary);
+            margin-bottom: 15px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .roadmap-content p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+
+        .roadmap-image {
+            width: 350px;
+            height: 350px;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            flex-shrink: 0;
+        }
+
+        .roadmap-image:hover {
+            transform: scale(1.05) rotate(2deg);
+            border-color: var(--primary);
+            box-shadow: var(--glow-primary);
+        }
+
+        .roadmap-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 40px rgba(139, 92, 246, 0.4);
+            border-color: var(--primary);
+        }
+
+        .roadmap-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .roadmap-image:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Alternating Layout */
+        .roadmap-item.reverse {
+            flex-direction: row-reverse;
+        }
+
+        @media (max-width: 768px) {
+            .roadmap-section .container {
+                padding: 0 1.5rem;
+            }
+
+            .roadmap-line,
+            .roadmap-node {
+                display: none;
+            }
+
+            .roadmap-item {
+                flex-direction: column;
+                align-items: center;
+                padding-left: 0;
+                gap: 20px;
+                margin-bottom: 40px;
+            }
+
+            .roadmap-item.reverse {
+                flex-direction: column;
+            }
+
+            .roadmap-content {
+                width: 100%;
+                padding: 40px 20px;
+                text-align: center;
+                border-radius: 24px;
+            }
+
+            .roadmap-image {
+                width: 100%;
+                height: auto;
+                max-width: none;
+                border-radius: 24px;
+            }
+        }
+
+
+        /* Reviews Marquee Section */
+        .reviews-section {
+            padding: 80px 0;
+            background: var(--surface-elevated);
+            overflow: hidden;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .reviews-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .marquee-container {
+            display: flex;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .marquee-content {
+            display: flex;
+            gap: 30px;
+            animation: marquee 40s linear infinite;
+            width: max-content;
+        }
+
+        /* Pause on hover */
+        .marquee-content:hover {
+            animation-play-state: paused;
+        }
+
+        .review-card {
+            width: 400px;
+            background: var(--surface);
+            padding: 30px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .review-quote {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+        }
+
+        .author-info h4 {
+            color: var(--text-primary);
+            font-size: 1rem;
+            margin-bottom: 2px;
+        }
+
+        .author-info span {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            display: block;
+        }
+
+        .stars {
+            color: var(--warning);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <!-- Loading Animation -->
+    <div id="loader-wrapper">
+        <div class="loader-content">
+            <div class="loader-arc"></div>
+            <div class="ao-logo"><span class="text-gradient">Aionyx</span></div>
+            <div class="loading-text">LOADING EXCELLENCE</div>
+        </div>
+    </div>
+
+    <script>
+        // Loader Logic
+        window.addEventListener('load', () => {
+            // Disable scrolling initially
+            document.body.style.overflow = 'hidden';
+
+            setTimeout(() => {
+                const loader = document.getElementById('loader-wrapper');
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                    // Re-enable scrolling
+                    document.body.style.overflow = 'auto';
+                }, 500);
+            }, 2500);
+        });
+    </script>
+    <nav class="navbar">
+        <a href="/" class="logo">
+            <i class="fas fa-code"></i>
+            <span class="logo-text">AIONYX</span>
+        </a>
+        <div class="mobile-menu-btn">
+            <i class="fas fa-bars"></i>
+        </div>
+        <div class="nav-links">
+            <a href="courses" class="nav-item">Courses</a>
+            <a href="about" class="nav-item">About Us</a>
+            <a href="contact" class="nav-item">Contact</a>
+            <a href="student-login" class="nav-btn btn-login">Login</a>
+            <a href="student-signup" class="nav-btn btn-signup">Get Started</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero section-reveal">
+        <div class="hero-slider">
+            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=2070"
+                class="slider-img" alt="">
+            <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=2070"
+                class="slider-img" alt="">
+            <img src="https://images.unsplash.com/photo-1587620962725-abab7fe55159?auto=format&fit=crop&q=80&w=2070"
+                class="slider-img" alt="">
+            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=2070"
+                class="slider-img" alt="">
+        </div>
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content reveal-left">
+                    <div class="hero-badge glow-pulse">
+                        <i class="fas fa-star"></i>
+                        <span>Trusted by 1K+ Students</span>
+                    </div>
+
+                    <h1 class="reveal-up">
+                        Master <span class="gradient-text">Coding Interviews</span> with AI-Powered Learning
+                    </h1>
+
+                    <p class="hero-description reveal-up" style="transition-delay: 0.2s;">
+                        Transform your interview preparation with our comprehensive platform. Learn algorithms,
+                        data structures, and problem-solving patterns from industry experts.
+                    </p>
+
+                    <div class="hero-features reveal-up" style="transition-delay: 0.3s;">
+                        <div class="hero-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>200+ Curated Problems with Detailed Solutions</span>
+                        </div>
+                        <div class="hero-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Expert-Led Video Explanations & Walkthroughs</span>
+                        </div>
+                        <div class="hero-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Real Interview Questions from Top Companies</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-cta reveal-up" style="transition-delay: 0.4s;">
+                        <a href="student-signup" class="btn btn-primary">
+                            Get Started
+                        </a>
+                        <a href="about" class="btn btn-outline">
+                            Explore Platform
+                        </a>
+                    </div>
+
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <i class="fas fa-code"
+                                style="color: var(--primary); margin-bottom: 0.5rem; display: block; font-size: 1.2rem;"></i>
+                            <span class="hero-stat-number counter" data-target="200" data-suffix="+">0</span>
+                            <span class="hero-stat-label">Problems</span>
+                        </div>
+                        <div class="hero-stat">
+                            <i class="fas fa-users"
+                                style="color: var(--secondary); margin-bottom: 0.5rem; display: block; font-size: 1.2rem;"></i>
+                            <span class="hero-stat-number counter" data-target="1" data-suffix="K+">0</span>
+                            <span class="hero-stat-label">Students</span>
+                        </div>
+                        <div class="hero-stat">
+                            <i class="fas fa-trophy"
+                                style="color: var(--accent, var(--primary)); margin-bottom: 0.5rem; display: block; font-size: 1.2rem;"></i>
+                            <span class="hero-stat-number counter" data-target="95" data-suffix="%">0</span>
+                            <span class="hero-stat-label">Success Rate</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="hero-image-container">
+                        <img src="images/hero_coding_workspace.png" alt="Coding Workspace">
+                    </div>
+
+                    <div class="floating-card floating-card-1">
+                        <h4>Active Students</h4>
+                        <p>1K+</p>
+                    </div>
+
+                    <div class="floating-card floating-card-2">
+                        <h4>Completion Rate</h4>
+                        <p>95%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Reviews Marquee -->
+    <section class="reviews-section">
+        <div class="container">
+            <div class="reviews-header">
+                <span class="section-badge">SUCCESS STORIES</span>
+                <h2 class="section-title">What Our <span class="text-gradient">Students</span> Say</h2>
+            </div>
+        </div>
+
+        <div class="marquee-container">
+            <div class="marquee-content">
+                <!-- Review 1 -->
+                <div class="review-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="review-quote">"The system design course completely changed how I approach scalability
+                        problems. Landed an L5 role at Google!"</p>
+                    <div class="review-author">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150"
+                            alt="Sarah Chen" class="author-avatar">
+                        <div class="author-info">
+                            <h4>Sarah Chen</h4>
+                            <span>Senior Engineer, Google</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="review-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="review-quote">"Aionyx's visual learning approach makes complex graph algorithms intuitive.
+                        Best investment for my career."</p>
+                    <div class="review-author">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150"
+                            alt="Michael Ross" class="author-avatar">
+                        <div class="author-info">
+                            <h4>Michael Ross</h4>
+                            <span>Software Engineer, Netflix</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="review-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="review-quote">"From failing OAs to cracking 3 FAANG offers. The roadmap is rigorous but
+                        worth every second."</p>
+                    <div class="review-author">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=150"
+                            alt="Priyansh Patel" class="author-avatar">
+                        <div class="author-info">
+                            <h4>Priyansh Patel</h4>
+                            <span>SDE II, Meta</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 4 -->
+                <div class="review-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="review-quote">"The mock interviews and detailed feedback loops are unmatched. Finally
+                        understood Dynamic Programming."</p>
+                    <div class="review-author">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=150"
+                            alt="Emily Zhang" class="author-avatar">
+                        <div class="author-info">
+                            <h4>Emily Zhang</h4>
+                            <span>Backend Engineer, Uber</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 5 -->
+                <div class="review-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="review-quote">"Structured, deep, and no-nonsense. Exactly what senior engineers need to
+                        level up."</p>
+                    <div class="review-author">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150"
+                            alt="David Kim" class="author-avatar">
+                        <div class="author-info">
+                            <h4>David Kim</h4>
+                            <span>Tech Lead, Microsoft</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Duplicates for seamless loop -->
+                <div class="review-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="review-quote">"The system design course completely changed how I approach scalability
+                        problems. Landed an L5 role at Google!"</p>
+                    <div class="review-author">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150"
+                            alt="Sarah Chen" class="author-avatar">
+                        <div class="author-info">
+                            <h4>Sarah Chen</h4>
+                            <span>Senior Engineer, Google</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="review-quote">"Aionyx's visual learning approach makes complex graph algorithms intuitive.
+                        Best investment for my career."</p>
+                    <div class="review-author">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150"
+                            alt="Michael Ross" class="author-avatar">
+                        <div class="author-info">
+                            <h4>Michael Ross</h4>
+                            <span>Software Engineer, Netflix</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="review-quote">"From failing OAs to cracking 3 FAANG offers. The roadmap is rigorous but
+                        worth every second."</p>
+                    <div class="review-author">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=150"
+                            alt="Priyansh Patel" class="author-avatar">
+                        <div class="author-info">
+                            <h4>Priyansh Patel</h4>
+                            <span>SDE II, Meta</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="review-quote">"The mock interviews and detailed feedback loops are unmatched. Finally
+                        understood Dynamic Programming."</p>
+                    <div class="review-author">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=150"
+                            alt="Emily Zhang" class="author-avatar">
+                        <div class="author-info">
+                            <h4>Emily Zhang</h4>
+                            <span>Backend Engineer, Uber</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                            class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="review-quote">"Structured, deep, and no-nonsense. Exactly what senior engineers need to
+                        level up."</p>
+                    <div class="review-author">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=150"
+                            alt="David Kim" class="author-avatar">
+                        <div class="author-info">
+                            <h4>David Kim</h4>
+                            <span>Tech Lead, Microsoft</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Philosophy / Brand Vision Slider -->
+    <div class="slider-container section-reveal"
+        style="background: var(--surface-elevated); padding: 50px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); overflow: hidden;">
+        <div class="container" style="margin-bottom: 30px; text-align: center;">
+            <span class="section-badge reveal-up">OUR PHILOSOPHY</span>
+        </div>
+        <div class="infinite-slider"
+            style="display: flex; gap: 40px; width: max-content; animation: slideInfinite 30s linear infinite;">
+            <div class="slide-item"
+                style="padding: 20px 40px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); font-weight: 800; display: flex; align-items: center; gap: 15px; white-space: nowrap; font-size: 1.1rem; box-shadow: var(--shadow-sm);">
+                <i class="fas fa-microchip" style="color: var(--primary);"></i> Algorithmic Architecture
+            </div>
+            <div class="slide-item"
+                style="padding: 20px 40px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); font-weight: 800; display: flex; align-items: center; gap: 15px; white-space: nowrap; font-size: 1.1rem; box-shadow: var(--shadow-sm);">
+                <i class="fas fa-shield-alt" style="color: var(--secondary);"></i> Engineering Integrity
+            </div>
+            <div class="slide-item"
+                style="padding: 20px 40px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); font-weight: 800; display: flex; align-items: center; gap: 15px; white-space: nowrap; font-size: 1.1rem; box-shadow: var(--shadow-sm);">
+                <i class="fas fa-brain" style="color: var(--accent);"></i> Cognitive Patterning
+            </div>
+            <div class="slide-item"
+                style="padding: 20px 40px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); font-weight: 800; display: flex; align-items: center; gap: 15px; white-space: nowrap; font-size: 1.1rem; box-shadow: var(--shadow-sm);">
+                <i class="fas fa-network-wired" style="color: var(--primary);"></i> Scalable Intelligence
+            </div>
+            <div class="slide-item"
+                style="padding: 20px 40px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); font-weight: 800; display: flex; align-items: center; gap: 15px; white-space: nowrap; font-size: 1.1rem; box-shadow: var(--shadow-sm);">
+                <i class="fas fa-graduation-cap" style="color: var(--secondary);"></i> Pedagogy 2.0
+            </div>
+            <!-- Duplicates -->
+            <div class="slide-item"
+                style="padding: 20px 40px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); font-weight: 800; display: flex; align-items: center; gap: 15px; white-space: nowrap; font-size: 1.1rem; box-shadow: var(--shadow-sm);">
+                <i class="fas fa-microchip" style="color: var(--primary);"></i> Algorithmic Architecture
+            </div>
+            <div class="slide-item"
+                style="padding: 20px 40px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); font-weight: 800; display: flex; align-items: center; gap: 15px; white-space: nowrap; font-size: 1.1rem; box-shadow: var(--shadow-sm);">
+                <i class="fas fa-shield-alt" style="color: var(--secondary);"></i> Engineering Integrity
+            </div>
+            <div class="slide-item"
+                style="padding: 20px 40px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); font-weight: 800; display: flex; align-items: center; gap: 15px; white-space: nowrap; font-size: 1.1rem; box-shadow: var(--shadow-sm);">
+                <i class="fas fa-brain" style="color: var(--accent);"></i> Cognitive Patterning
+            </div>
+            <div class="slide-item"
+                style="padding: 20px 40px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); font-weight: 800; display: flex; align-items: center; gap: 15px; white-space: nowrap; font-size: 1.1rem; box-shadow: var(--shadow-sm);">
+                <i class="fas fa-network-wired" style="color: var(--primary);"></i> Scalable Intelligence
+            </div>
+            <div class="slide-item"
+                style="padding: 20px 40px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); font-weight: 800; display: flex; align-items: center; gap: 15px; white-space: nowrap; font-size: 1.1rem; box-shadow: var(--shadow-sm);">
+                <i class="fas fa-graduation-cap" style="color: var(--secondary);"></i> Pedagogy 2.0
+            </div>
+        </div>
+    </div>
+
+    <!-- The Architect's Path Section -->
+    <section class="roadmap-section section-reveal active">
+        <div class="container">
+            <div class="roadmap-header">
+                <span class="section-badge">CURRICULUM ROADMAP</span>
+                <h2 class="section-title">The <span class="text-gradient">Architect's</span> Path</h2>
+                <p class="section-description">
+                    A structured journey from foundational logic to advanced system architecture.
+                </p>
+            </div>
+
+            <div class="roadmap-container">
+                <div class="roadmap-line"></div>
+
+                <!-- Phase 01 -->
+                <div class="roadmap-item reveal-left active">
+                    <div class="roadmap-content">
+                        <h3>Phase 01: Foundations</h3>
+                        <p>
+                            Master time and space complexity with Big O notation. Deep dive into Memory Management
+                            and core Array/String patterns. Build the bedrock of algorithmic thinking.
+                        </p>
+                    </div>
+                    <div class="roadmap-node"></div>
+                    <div class="roadmap-image">
+                        <!-- High-fidelity Local Foundations Asset -->
+                        <img src="images/hero_coding_workspace.png?v=fixed_local_final" alt="Foundations">
+                    </div>
+                </div>
+
+                <!-- Phase 02 -->
+                <div class="roadmap-item reverse reveal-right active">
+                    <div class="roadmap-content">
+                        <h3>Phase 02: Structural Mastery</h3>
+                        <p>
+                            Advanced Linked Lists, Two Pointers, and Sliding Window techniques. Learn to handle
+                            stream data with ease and optimize for throughput.
+                        </p>
+                    </div>
+                    <div class="roadmap-node"></div>
+                    <div class="roadmap-image">
+                        <!-- High-fidelity Local Structural Mastery Asset -->
+                        <img src="images/dsa_roadmap.png?v=fixed_local_final" alt="Structural Mastery">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <style>
+        @keyframes slideInfinite {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Continuous floating animation for boxes */
+        @keyframes floatBox {
+            0% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        .arch-box {
+            animation: floatBox 6s ease-in-out infinite;
+        }
+
+        .arch-box:nth-child(2) {
+            animation-delay: 1s;
+        }
+
+        .arch-box:nth-child(3) {
+            animation-delay: 2s;
+        }
+    </style>
+
+    <!-- Stats Section -->
+    <section class="stats-section section-reveal">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card reveal-up">
+                    <div class="stat-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <span class="stat-number counter" data-target="200" data-suffix="+">0</span>
+                    <span class="stat-label">Problems</span>
+                </div>
+
+                <div class="stat-card reveal-up" style="transition-delay: 0.1s;">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <span class="stat-number counter" data-target="1" data-suffix="K+">0</span>
+                    <span class="stat-label">Students</span>
+                </div>
+
+                <div class="stat-card reveal-up" style="transition-delay: 0.2s;">
+                    <div class="stat-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <span class="stat-number counter" data-target="95" data-suffix="%">0</span>
+                    <span class="stat-label">Success Rate</span>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Features</span>
+                <h2 class="section-title">Everything You Need to Succeed</h2>
+                <p class="section-description">
+                    Our comprehensive platform provides all the tools and resources you need to ace your coding
+                    interviews.
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card reveal-up">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Smart Ecosystem</h3>
+                    <p>A unified platform for data-driven engineering preparation.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Adaptive Intelligence</li>
+                        <li><i class="fas fa-check"></i> Real-time Feedback</li>
+                        <li><i class="fas fa-check"></i> Pattern Mastery</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card reveal-up" style="transition-delay: 0.1s;">
+                    <div class="feature-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Visual Architecture</h3>
+                    <p>Complex solutions visualized through expert architectural diagrams.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> 4K Quality Stream</li>
+                        <li><i class="fas fa-check"></i> Interactive Diagrams</li>
+                        <li><i class="fas fa-check"></i> Complexity Mapping</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card reveal-up" style="transition-delay: 0.2s;">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Engine Insights</h3>
+                    <p>Deep analytics powered by our proprietary matching algorithms.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Predictive Scoring</li>
+                        <li><i class="fas fa-check"></i> Weakness Isolation</li>
+                        <li><i class="fas fa-check"></i> Global Ranking</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card reveal-up" style="transition-delay: 0.3s;">
+                    <div class="feature-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Dynamic Patterns</h3>
+                    <p>Identification of the 24 fundamental patterns of algorithm design.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Intuitive Learning</li>
+                        <li><i class="fas fa-check"></i> Atomic Concepts</li>
+                        <li><i class="fas fa-check"></i> Problem Archetypes</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card reveal-up" style="transition-delay: 0.4s;">
+                    <div class="feature-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Elite Network</h3>
+                    <p>Collaborate with high-performance engineers from around the globe.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Peer Code Reviews</li>
+                        <li><i class="fas fa-check"></i> Design Discussions</li>
+                        <li><i class="fas fa-check"></i> Private Mastermind</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card reveal-up" style="transition-delay: 0.5s;">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Cloud Sync</h3>
+                    <p>Seamless transition between all terminal devices and workstations.</p>
+                    <ul class="feature-list">
+                        <li><i class="fas fa-check"></i> Cross-Platform</li>
+                        <li><i class="fas fa-check"></i> Offline Persistence</li>
+                        <li><i class="fas fa-check"></i> Live Collaboration</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Digital Architecture Section - "Box Box" Animations -->
+    <section class="architecture-section" style="padding: 100px 0; background: var(--background);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge reveal-up">DIGITAL INFRASTRUCTURE</span>
+                <h2 class="section-title reveal-up">The Architecture of <span class="text-gradient">Excellence</span>
+                </h2>
+            </div>
+
+            <div class="arch-grid">
+                <!-- Box 1 -->
+                <div class="arch-box reveal-up"
+                    style="background: var(--surface-elevated); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 40px; position: relative; overflow: hidden; transition: all 0.5s ease;">
+                    <div class="arch-icon" style="font-size: 2.5rem; color: var(--primary); margin-bottom: 20px;"><i
+                            class="fas fa-layer-group"></i></div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 15px;">Layered Security</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">Multi-factor authentication and
+                        deep-packet inspection for every session.</p>
+                    <div class="arch-glow"
+                        style="position: absolute; bottom: -50px; right: -50px; width: 150px; height: 150px; background: radial-gradient(circle, rgba(139, 92, 246, 0.2), transparent); filter: blur(30px);">
+                    </div>
+                </div>
+
+                <!-- Box 2 -->
+                <div class="arch-box reveal-up"
+                    style="background: var(--surface-elevated); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 40px; position: relative; overflow: hidden; transition: all 0.5s ease; transition-delay: 0.1s;">
+                    <div class="arch-icon" style="font-size: 2.5rem; color: var(--secondary); margin-bottom: 20px;"><i
+                            class="fas fa-bolt"></i></div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 15px;">Real-time Compute</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">High-throughput algorithmic evaluation
+                        with sub-10ms latency.</p>
+                    <div class="arch-glow"
+                        style="position: absolute; bottom: -50px; right: -50px; width: 150px; height: 150px; background: radial-gradient(circle, rgba(236, 72, 153, 0.2), transparent); filter: blur(30px);">
+                    </div>
+                </div>
+
+                <!-- Box 3 -->
+                <div class="arch-box reveal-up"
+                    style="background: var(--surface-elevated); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 40px; position: relative; overflow: hidden; transition: all 0.5s ease; transition-delay: 0.2s;">
+                    <div class="arch-icon" style="font-size: 2.5rem; color: var(--accent); margin-bottom: 20px;"><i
+                            class="fas fa-database"></i></div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 15px;">Persistent State</h3>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem;">Distributed ledger technology ensuring
+                        your progress is immutable.</p>
+                    <div class="arch-glow"
+                        style="position: absolute; bottom: -50px; right: -50px; width: 150px; height: 150px; background: radial-gradient(circle, rgba(6, 182, 212, 0.2), transparent); filter: blur(30px);">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <style>
+        .arch-box:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .arch-box .arch-icon {
+            transition: all 0.4s ease;
+        }
+
+        .arch-box:hover .arch-icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        @media (max-width: 900px) {
+            .arch-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-container">
+                <div class="cta-content">
+                    <h2>Ready to Ace Your Next Interview?</h2>
+                    <p>Join thousands of successful students who landed their dream jobs with AIONYX</p>
+                    <div class="cta-buttons">
+                        <a href="student-signup" class="btn btn-white">
+                            <i class="fas fa-rocket"></i>
+                            Start Free Trial
+                        </a>
+                        <a href="student-login" class="btn btn-outline" style="border-color: white; color: white;">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Sign In
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- Brand -->
+                <div class="footer-brand">
+                    <a href="/" class="logo">
+                        <i class="fas fa-code"></i>
+                        <span class="logo-text">AIONYX</span>
+                    </a>
+                    <p
+                        style="font-size: 1.1rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto; line-height: 1.6;">
+                        Expert trainers and mentors dedicated to simplifying complex engineering concepts and
+                        accelerating your technical mastery.
+                    </p>
+                    <div class="footer-social">
+                        <a href="https://www.linkedin.com/company/algoorbit/" target="_blank" class="social-link"><i
+                                class="fab fa-linkedin-in"></i></a>
+                        <a href="https://www.instagram.com/algoorbit_official/" target="_blank" class="social-link"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/people/Aionyx-AI/pfbid026ZtArzFeEPxSGu9tgG6QXsxkiYUmw4LMGqCgV87sP3ufxCVPPv7BFCoxc5jF7JvMl/"
+                            target="_blank" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.whatsapp.com/channel/0029VbBktvfAYlUS6kToth1B" target="_blank"
+                            class="social-link"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <!-- Platform -->
+                <div class="footer-section">
+                    <h4>Platform</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Problems</a></li>
+                        <li><a href="#">Resources</a></li>
+                    </ul>
+                </div>
+
+                <!-- Company -->
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="about">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Legal -->
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">GDPR</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 AIONYX. All rights reserved. Built for developers.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Theme Manager & Scroll Animations -->
+    <script src="js/theme.js"></script>
+</body>
+
+</html>

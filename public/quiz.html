@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Assessment - AIONYX</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Theme CSS -->
+    <link rel="stylesheet" href="css/theme.css">
+
+    <style>
+        body {
+            background: var(--background);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-top: 80px;
+        }
+
+        .quiz-hero {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1) 0%, rgba(233, 69, 96, 0.05) 100%);
+            padding: 4rem 0;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 4rem;
+        }
+
+        .quiz-container {
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 0 2rem 10rem;
+        }
+
+        .quiz-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-lg);
+            animation: fadeInUp 0.6s ease-out;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--glow-primary);
+        }
+
+        .question-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            font-family: 'Fira Code', monospace;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .question-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            line-height: 1.4;
+            margin-bottom: 2.5rem;
+            color: var(--text-primary);
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 1.2rem;
+        }
+
+        .option-item {
+            padding: 1.5rem 2rem;
+            background: var(--surface-elevated);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            display: flex;
+            align-items: center;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .option-item:hover {
+            border-color: var(--primary);
+            background: var(--surface-hover);
+            transform: scale(1.02);
+        }
+
+        .option-item.selected {
+            background: rgba(139, 92, 246, 0.1);
+            border-color: var(--primary);
+            color: var(--primary);
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.2);
+        }
+
+        .option-item::after {
+            content: '\f111';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 400;
+            margin-left: auto;
+            font-size: 1.2rem;
+            opacity: 0.3;
+        }
+
+        .option-item.selected::after {
+            content: '\f058';
+            font-weight: 900;
+            opacity: 1;
+        }
+
+        .quiz-controls {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(20px);
+            padding: 1.5rem 0;
+            border-top: 1px solid var(--border);
+            z-index: 100;
+        }
+
+        .controls-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            border: none;
+            font-weight: 800;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: var(--shadow-lg);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-submit:hover:not(:disabled) {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: var(--glow-secondary);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 4px;
+            background: var(--border);
+            position: fixed;
+            top: 78px;
+            left: 0;
+            z-index: 1001;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px var(--primary);
+        }
+
+        /* Result View */
+        .result-container {
+            display: none;
+            text-align: center;
+            animation: zoomIn 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 8px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 3rem;
+            background: rgba(139, 92, 246, 0.05);
+            box-shadow: var(--glow-primary);
+        }
+
+        .score-value {
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .score-label {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-secondary);
+        }
+
+        .explanation-card {
+            text-align: left;
+            background: rgba(139, 92, 246, 0.03);
+            border: 1px dashed var(--border);
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body class="dark-theme">
+    <nav class="navbar">
+        <a href="/" class="logo">
+            <i class="fas fa-code"></i>
+            <span class="logo-text">AIONYX</span>
+        </a>
+        <div class="nav-links">
+            <span id="courseLabel" style="color: var(--text-secondary); margin-right: 1.5rem; font-weight: 600;"></span>
+            <button onclick="exitAssessment()" class="btn btn-ghost">
+                <i class="fas fa-times"></i> Exit
+            </button>
+        </div>
+    </nav>
+
+    <div class="progress-bar-container">
+        <div class="progress-bar-fill" id="pbFill"></div>
+    </div>
+
+    <header class="quiz-hero">
+        <div class="container">
+            <h1 style="font-size: 3rem; font-weight: 900; margin-bottom: 1rem;">Technical Mastery <span
+                    class="text-gradient">Assessment</span></h1>
+            <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto;">Validate your core engineering
+                logic and node architecture knowledge. 100% precision required for certification.</p>
+        </div>
+    </header>
+
+    <main class="quiz-container">
+        <div id="quizLoader" style="text-align: center; padding: 5rem;">
+            <i class="fas fa-circle-notch fa-spin" style="font-size: 3rem; color: var(--primary);"></i>
+            <p style="margin-top: 1.5rem; color: var(--text-muted);">Synchronizing Assessment Model...</p>
+        </div>
+
+        <div id="questionsWrapper" style="display: none;">
+            <!-- Questions will be injected here -->
+        </div>
+
+        <div id="resultWrapper" class="result-container">
+            <div class="score-circle">
+                <div class="score-value" id="finalScore">0%</div>
+                <div class="score-label">Score</div>
+            </div>
+            <h2 id="resultTitle" style="font-size: 2.5rem; margin-bottom: 1rem;">Analysis Complete</h2>
+            <p id="resultMsg" style="color: var(--text-secondary); font-size: 1.2rem; margin-bottom: 3rem;"></p>
+
+            <div id="detailedAnalysis" style="text-align: left; margin-top: 4rem;">
+                <!-- Detailed results here -->
+            </div>
+
+            <div style="margin-top: 4rem;">
+                <button onclick="location.reload()" class="btn btn-ghost" style="margin-right: 1rem;">Retry
+                    Assessment</button>
+                <button onclick="exitAssessment()" class="btn btn-primary">Return to Course</button>
+            </div>
+        </div>
+    </main>
+
+    <div class="quiz-controls" id="quizControls" style="display: none;">
+        <div class="controls-inner">
+            <div style="color: var(--text-secondary); font-weight: 600;">
+                <span id="answeredCount">0</span> / <span id="totalQuestions">10</span> NODE VERIFIED
+            </div>
+            <button id="submitBtn" class="btn-submit" onclick="submitAssessment()">
+                Submit Verification <i class="fas fa-shield-check"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="js/theme.js"></script>
+    <script src="js/quiz.js"></script>
+</body>
+
+</html>

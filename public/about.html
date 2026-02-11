@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - AIONYX</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <style>
+        .about-hero {
+            padding: 160px 0 80px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.05), rgba(236, 72, 153, 0.05));
+        }
+
+        .platform-intro {
+            padding: 100px 0;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .platform-image {
+            flex: 1;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            position: relative;
+        }
+
+        .platform-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .platform-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .platform-content {
+            flex: 1;
+        }
+
+        .dev-grid {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            margin-top: 80px;
+            padding: 20px;
+        }
+
+        .dev-row {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            width: 100%;
+        }
+
+        .dev-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            border-radius: var(--radius-xl);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            width: 320px;
+            background: linear-gradient(145deg, var(--surface) 0%, rgba(139, 92, 246, 0.03) 100%);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .dev-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--primary);
+            box-shadow: var(--glow-primary);
+        }
+
+        .dev-image-space {
+            width: 140px;
+            height: 140px;
+            background: var(--background-secondary);
+            margin: 0 auto 25px;
+            border: 3px solid var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--primary);
+            overflow: hidden;
+            position: relative;
+            border-radius: 50%;
+            /* Reverted to Circle */
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.2);
+        }
+
+        .dev-card:hover .dev-image-space {
+            transform: scale(1.1);
+            border-color: var(--secondary);
+            box-shadow: 0 0 40px rgba(139, 92, 246, 0.4);
+        }
+
+        /* User can add images here */
+        .dev-image-space img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* position absolute to cover the icon when added */
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            z-index: 1;
+            transition: transform 0.5s ease;
+        }
+
+        .dev-name {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .dev-role {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .dev-bio {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .skills-tag {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .skill {
+            padding: 4px 12px;
+            background: var(--surface-elevated);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+
+        /* Social Overlay Styles for Photo */
+        .social-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.8), rgba(236, 72, 153, 0.8));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            backdrop-filter: blur(4px);
+            z-index: 10;
+        }
+
+        .dev-image-space {
+            cursor: pointer;
+        }
+
+        /* Trigger on Card Hover */
+        .dev-card:hover .social-overlay {
+            opacity: 1;
+        }
+
+        .dev-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .social-btn {
+            width: 35px;
+            height: 35px;
+            background: white;
+            /* White background by default for better visibility on blue */
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transform: translateY(20px);
+            opacity: 0;
+            /* Hidden initially */
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .dev-card:hover .social-btn {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .social-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.1) translateY(0) !important;
+        }
+
+        @media (max-width: 900px) {
+            .platform-intro {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .about-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .dev-row {
+                flex-direction: column;
+                align-items: center;
+                gap: 30px;
+            }
+
+            .dev-card {
+                width: 100%;
+                max-width: 400px;
+                min-height: auto;
+                padding: 30px 20px;
+            }
+
+            .vision-card {
+                padding: 30px 20px;
+            }
+
+            .pillar-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        /* Hide global theme toggle on this page */
+        .theme-toggle {
+            display: none !important;
+        }
+
+        /* Hero Slider */
+        .hero-slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            opacity: 0.15;
+            filter: grayscale(100%) contrast(120%);
+            animation: slideBG 60s linear infinite;
+        }
+
+        .slider-img {
+            min-width: 400px;
+            height: 100%;
+            border-radius: var(--radius-lg);
+            object-fit: cover;
+        }
+
+        @keyframes slideBG {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Vision & Mission Special Styling */
+        .vision-card {
+            background: rgba(255, 255, 255, 0.03);
+            /* Glassmorphism */
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-xl);
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .vision-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(139, 92, 246, 0.3);
+            border-color: rgba(139, 92, 246, 0.4);
+            background: rgba(139, 92, 246, 0.05);
+        }
+
+        .vision-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(transparent, rgba(139, 92, 246, 0.3), transparent 30%);
+            animation: rotate 4s linear infinite;
+            z-index: -2;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .vision-card::after {
+            content: '';
+            position: absolute;
+            inset: 1px;
+            background: var(--surface);
+            border-radius: inherit;
+            z-index: -1;
+        }
+
+        .vision-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px -10px rgba(139, 92, 246, 0.2);
+            border-color: rgba(139, 92, 246, 0.5);
+        }
+
+        .vision-card:hover::before {
+            opacity: 1;
+        }
+
+        .vision-icon-wrapper {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(236, 72, 153, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--primary);
+            margin: 0 auto 25px;
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.1);
+            transition: all 0.5s ease;
+        }
+
+        .vision-card:hover .vision-icon-wrapper {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.4);
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        @keyframes rotate {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .float-anim {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .vision-card:nth-child(2) {
+            animation-delay: 2s;
+        }
+
+        /* Engineering Pillars / Animated Boxes */
+        .pillar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .pillar-box {
+            background: rgba(26, 26, 36, 0.6);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(10px);
+        }
+
+        .pillar-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: -1;
+        }
+
+        .pillar-box:hover {
+            transform: translateY(-15px) rotate(1deg);
+            border-color: var(--primary);
+            box-shadow: var(--glow-primary);
+        }
+
+        .pillar-box:hover::before {
+            opacity: 0.05;
+        }
+
+        .pillar-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: all 0.4s ease;
+        }
+
+        .section-reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .section-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .float-anim {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .animated-bg-box {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            opacity: 0.15;
+            filter: blur(40px);
+            z-index: -1;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            animation: morphBox 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes morphBox {
+            0% {
+                border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            100% {
+                border-radius: 50% 50% 20% 80% / 25% 80% 20% 75%;
+                transform: translate(50px, 50px) rotate(180deg);
+            }
+        }
+    </style>
+</head>
+
+<body class="dark-theme">
+    <nav class="navbar">
+        <a href="/" class="logo">
+            <i class="fas fa-code"></i>
+            <span class="logo-text">AIONYX</span>
+        </a>
+        <div class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="courses" class="nav-item">Courses</a>
+            <a href="about" class="nav-item">About Us</a>
+            <a href="contact" class="nav-item">Contact</a>
+            <a href="student-login" class="nav-btn btn-login">Login</a>
+        </div>
+    </nav>
+
+    <header class="about-hero section-reveal active"
+        style="position: relative; overflow: hidden; min-height: 80vh; display: flex; align-items: center; justify-content: center; text-align: center;">
+
+        <!-- 1. Geometric/Network Background Image with Animation -->
+        <div class="hero-bg-animate"
+            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2070&auto=format&fit=crop'); background-size: cover; background-position: center;">
+        </div>
+        <style>
+            @keyframes subtleZoom {
+                0% {
+                    transform: scale(1);
+                }
+
+                50% {
+                    transform: scale(1.1);
+                }
+
+                100% {
+                    transform: scale(1);
+                }
+            }
+
+            .hero-bg-animate {
+                animation: subtleZoom 20s ease-in-out infinite;
+            }
+        </style>
+
+        <!-- 2. Canvas Animation Overlay (Particles) -->
+        <canvas id="hero-canvas"
+            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; opacity: 0.5;"></canvas>
+
+        <!-- 3. Gradient Overlay for Text Readability -->
+        <div class="overlay"
+            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at center, rgba(10, 10, 15, 0.4) 0%, var(--background) 100%); pointer-events: none; z-index: -1;">
+        </div>
+
+        <div class="container" style="position: relative; z-index: 1;">
+            <style>
+                /* Wordfall Animation */
+                .wordfall-wrapper {
+                    display: inline-block;
+                    overflow: hidden;
+                    vertical-align: bottom;
+                }
+
+                .wordfall {
+                    display: inline-block;
+                    transform: translateY(-100%);
+                    opacity: 0;
+                    animation: wordFall 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+                }
+
+                @keyframes wordFall {
+                    to {
+                        transform: translateY(0);
+                        opacity: 1;
+                    }
+                }
+            </style>
+            <h1 style="font-size: 4rem; font-weight: 900;">
+                <span class="wordfall-wrapper"><span class="wordfall" style="animation-delay: 0.1s;">The</span></span>
+                <span class="wordfall-wrapper"><span class="wordfall"
+                        style="animation-delay: 0.2s;">Trainers</span></span>
+                <span class="wordfall-wrapper"><span class="wordfall"
+                        style="animation-delay: 0.3s;">Behind</span></span>
+                <span class="wordfall-wrapper"><span class="wordfall text-gradient"
+                        style="animation-delay: 0.4s;">AIONYX</span></span>
+            </h1>
+            <p
+                style="font-size: 1.25rem; color: var(--text-secondary); max-width: 700px; margin: 20px auto 0; line-height: 1.6;">
+                <span class="wordfall-wrapper"><span class="wordfall" style="animation-delay: 0.5s;">We</span></span>
+                <span class="wordfall-wrapper"><span class="wordfall" style="animation-delay: 0.55s;">are</span></span>
+                <span class="wordfall-wrapper"><span class="wordfall"
+                        style="animation-delay: 0.6s;">passionate</span></span>
+                <span class="wordfall-wrapper"><span class="wordfall"
+                        style="animation-delay: 0.65s;">developers</span></span>
+                <span class="wordfall-wrapper"><span class="wordfall"
+                        style="animation-delay: 0.7s;">dedicated</span></span>
+                <span class="wordfall-wrapper"><span class="wordfall" style="animation-delay: 0.75s;">to</span></span>
+                <span class="wordfall-wrapper"><span class="wordfall" style="animation-delay: 0.8s;">your</span></span>
+                <span class="wordfall-wrapper"><span class="wordfall"
+                        style="animation-delay: 0.85s;">growth.</span></span>
+                <span class="wordfall-wrapper"><span class="wordfall" style="animation-delay: 0.9s;">We</span></span>
+                <span class="wordfall-wrapper"><span class="wordfall"
+                        style="animation-delay: 0.95s;">simplify</span></span>
+                <span class="wordfall-wrapper"><span class="wordfall" style="animation-delay: 1.0s;">Data</span></span>
+                <span class="wordfall-wrapper"><span class="wordfall"
+                        style="animation-delay: 1.05s;">Structures</span></span>
+                <span class="wordfall-wrapper"><span class="wordfall" style="animation-delay: 1.1s;">and</span></span>
+                <span class="wordfall-wrapper"><span class="wordfall"
+                        style="animation-delay: 1.15s;">Algorithms,</span></span>
+                <span class="wordfall-wrapper"><span class="wordfall"
+                        style="animation-delay: 1.2s;">transforming</span></span>
+                <span class="wordfall-wrapper"><span class="wordfall"
+                        style="animation-delay: 1.25s;">complex</span></span>
+                <span class="wordfall-wrapper"><span class="wordfall"
+                        style="animation-delay: 1.3s;">problems</span></span>
+                <span class="wordfall-wrapper"><span class="wordfall" style="animation-delay: 1.35s;">into</span></span>
+                <span class="wordfall-wrapper"><span class="wordfall"
+                        style="animation-delay: 1.4s;">clear,</span></span>
+                <span class="wordfall-wrapper"><span class="wordfall"
+                        style="animation-delay: 1.45s;">solvable</span></span>
+                <span class="wordfall-wrapper"><span class="wordfall"
+                        style="animation-delay: 1.5s;">patterns</span></span>
+                <span class="wordfall-wrapper"><span class="wordfall" style="animation-delay: 1.55s;">for</span></span>
+                <span class="wordfall-wrapper"><span class="wordfall" style="animation-delay: 1.6s;">your</span></span>
+                <span class="wordfall-wrapper"><span class="wordfall"
+                        style="animation-delay: 1.65s;">success.</span></span>
+            </p>
+        </div>
+    </header>
+
+    <section class="container section-reveal">
+        <div class="platform-intro">
+            <div class="platform-image reveal-left">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=2070"
+                    alt="AIONYX Platform">
+                <!-- Fallback if user wants to add their own platform image -->
+            </div>
+            <div class="platform-content reveal-right">
+                <h2 style="font-size: 2.5rem; margin-bottom: 25px;">Building the Future of <span
+                        class="text-gradient">Technical Education</span></h2>
+                <p style="margin-bottom: 20px; color: var(--text-secondary); line-height: 1.8;">
+                    AIONYX is more than just a course platform. It is a research-driven learning ecosystem designed to
+                    bridge the gap between academic theory and high-stakes technical interviews.
+                </p>
+                <p style="color: var(--text-secondary); line-height: 1.8;">
+                    Our platform leverages pattern-based learning to ensure that students don't just memorize solutions,
+                    but understand the fundamental architecture of every algorithm.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Engineering Pillars Segment (Animated Boxes) -->
+    <section class="container section-reveal" style="padding: 100px 0; position: relative;">
+        <div class="animated-bg-box" style="top: 0; left: -50px; width: 300px; height: 300px;"></div>
+        <div class="animated-bg-box"
+            style="bottom: 0; right: -50px; width: 250px; height: 250px; animation-delay: -4s;"></div>
+
+        <div class="text-center" style="margin-bottom: 60px;">
+            <span class="section-badge" style="margin-bottom: 1rem;">OUR CORE PILLARS</span>
+            <h2 style="font-size: 3rem; font-weight: 800;">Engineering <span class="text-gradient">Excellence</span>
+            </h2>
+        </div>
+
+        <div class="pillar-grid">
+            <div class="pillar-box reveal-up">
+                <i class="fas fa-layer-group pillar-icon"></i>
+                <h3 class="pillar-title">Architectural Layout</h3>
+                <p class="pillar-desc">We don't just teach code; we teach the blueprints. Understand how systems fit
+                    together from the ground up.</p>
+            </div>
+            <div class="pillar-box reveal-up" style="transition-delay: 0.1s;">
+                <i class="fas fa-brain pillar-icon"></i>
+                <h3 class="pillar-title">Pattern Cognition</h3>
+                <p class="pillar-desc">Identify underlying logic in any complex problem. Our curriculum is built on 45+
+                    reusable algorithmic patterns.</p>
+            </div>
+            <div class="pillar-box reveal-up" style="transition-delay: 0.2s;">
+                <i class="fas fa-microchip pillar-icon"></i>
+                <h3 class="pillar-title">Logic Density</h3>
+                <p class="pillar-desc">High-bandwidth learning. We maximize the signal-to-noise ratio by focusing on the
+                    most critical interview nodes.</p>
+            </div>
+            <div class="pillar-box reveal-up" style="transition-delay: 0.3s;">
+                <i class="fas fa-shield-alt pillar-icon"></i>
+                <h3 class="pillar-title">System Integrity</h3>
+                <p class="pillar-desc">Built for reliability. Our solutions are tested for edge cases and
+                    production-ready performance standards.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision & Mission Section -->
+    <section class="container section-reveal" style="padding-bottom: 80px;">
+        <div class="dev-grid"
+            style="margin-top: 0; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px;">
+            <!-- Vision -->
+            <div class="vision-card float-anim reveal-up active">
+                <div class="vision-icon-wrapper">
+                    <i class="fas fa-eye"></i>
+                </div>
+                <h3 class="dev-name" style="margin-bottom: 15px; font-size: 1.75rem;">Our Vision</h3>
+                <p class="dev-bio" style="font-size: 1.15rem; line-height: 1.7;">
+                    To democratize access to elite-level technical education, creating a world where every dedicated
+                    student has the roadmap and mentorship to crack top-tier engineering roles, regardless of their
+                    background.
+                </p>
+            </div>
+
+            <!-- Mission -->
+            <div class="vision-card float-anim reveal-up active" style="transition-delay: 0.1s;">
+                <div class="vision-icon-wrapper">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <h3 class="dev-name" style="margin-bottom: 15px; font-size: 1.75rem;">Our Mission</h3>
+                <p class="dev-bio" style="font-size: 1.15rem; line-height: 1.7;">
+                    We are on a mission to simplify complex algorithms into intuitive patterns. By bridging the gap
+                    between academic theory and industry application, we empower students to code with confidence and
+                    logic.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="container section-reveal" style="padding-bottom: 100px;">
+        <div class="text-center" style="margin-bottom: 60px;">
+
+            <h2 style="font-size: 3.5rem; font-weight: 800; margin-bottom: 1rem; line-height: 1.2;">Meet the
+                <span class="text-gradient"
+                    style="background: linear-gradient(135deg, white, #a78bfa); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Developers</span>
+            </h2>
+            <p
+                style="font-size: 1.1rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto; line-height: 1.6;">
+                Expert trainers and mentors dedicated to simplifying complex engineering concepts and accelerating your
+                technical mastery
+            </p>
+        </div>
+
+        <div class="dev-grid">
+            <!-- Row 1: Top (1 Card) -->
+            <div class="dev-row">
+                <div class="dev-card float-anim">
+                    <div class="dev-image-space">
+                        <i class="fas fa-code-branch"></i>
+                        <img src="images/IMG_20260204_141446.png.jpeg" alt="Supriya" style="opacity: 1;">
+                    </div>
+                    <h3 class="dev-name">Supriya S Poojary</h3>
+                    <span class="dev-role">Full stack web developer</span>
+                    <p class="dev-bio">Expert in architecting scalable full-stack solutions and delivering seamless,
+                        user-centric web experiences.</p>
+                    <div class="dev-social-bottom"
+                        style="margin-top: 25px; display: flex; justify-content: center; gap: 15px;">
+                        <a href="mailto:supriyaspoojarypoojary@gmail.com"
+                            style="color: var(--text-muted); font-size: 1.2rem;"><i class="fas fa-envelope"></i></a>
+                        <a href="https://www.linkedin.com/in/supriya-s-poojary-547a26259" target="_blank"
+                            style="color: var(--text-muted); font-size: 1.2rem;"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 2: Middle (2 Cards) -->
+            <div class="dev-row">
+                <!-- Akanksha -->
+                <div class="dev-card reveal-up active" style="transition-delay: 0.1s;">
+                    <div class="dev-image-space">
+                        <i class="fas fa-user-ninja"></i>
+                        <img src="images/WhatsApp Image 2026-02-04 at 3.33.44 PM.jpeg" alt="Akanksha"
+                            style="opacity: 1;">
+                    </div>
+                    <h3 class="dev-name">Akanksha</h3>
+                    <span class="dev-role">Full stack web developer</span>
+                    <p class="dev-bio">Dedicated to building high-performance web applications with a focus on robust
+                        backend systems.</p>
+                    <div class="dev-social-bottom"
+                        style="margin-top: 25px; display: flex; justify-content: center; gap: 15px;">
+                        <a href="mailto:akankshaa412@gmail.com" style="color: var(--text-muted); font-size: 1.2rem;"><i
+                                class="fas fa-envelope"></i></a>
+                        <a href="https://www.linkedin.com/in/akanksha-acharya-b5693625b" target="_blank"
+                            style="color: var(--text-muted); font-size: 1.2rem;"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <!-- Shrushti -->
+                <div class="dev-card reveal-up active" style="transition-delay: 0.2s;">
+                    <div class="dev-image-space">
+                        <i class="fas fa-rocket"></i>
+                        <img src="images/WhatsApp Image 2026-02-04 at 5.01.59 PM.jpeg" alt="Shrushti"
+                            style="opacity: 1;">
+                    </div>
+                    <h3 class="dev-name">Shrushti</h3>
+                    <span class="dev-role">Frontend developer</span>
+                    <p class="dev-bio">Passionate about crafting intuitive user interfaces and bringing designs to life
+                        with clean code.</p>
+                    <div class="dev-social-bottom"
+                        style="margin-top: 25px; display: flex; justify-content: center; gap: 15px;">
+                        <a href="mailto:shrishti7672@gmail.com" style="color: var(--text-muted); font-size: 1.2rem;"><i
+                                class="fas fa-envelope"></i></a>
+                        <a href="https://www.linkedin.com/in/shrishti-singh-2b5926273" target="_blank"
+                            style="color: var(--text-muted); font-size: 1.2rem;"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 3: Bottom (1 Card) -->
+            <div class="dev-row">
+                <!-- Akhila -->
+                <div class="dev-card reveal-up active" style="transition-delay: 0.3s;">
+                    <div class="dev-image-space">
+                        <i class="fas fa-brain"></i>
+                        <img src="images/WhatsApp Image 2026-02-04 at 5.01.24 PM.jpeg" alt="Akhila" style="opacity: 1;">
+                    </div>
+                    <h3 class="dev-name">Akhila</h3>
+                    <span class="dev-role">Frontend developer</span>
+                    <p class="dev-bio">Specializes in building responsive web components that provide a seamless user
+                        experience.</p>
+                    <div class="dev-social-bottom"
+                        style="margin-top: 25px; display: flex; justify-content: center; gap: 15px;">
+                        <a href="mailto:akhilamoolya630@gmail.com"
+                            style="color: var(--text-muted); font-size: 1.2rem;"><i class="fas fa-envelope"></i></a>
+                        <a href="https://www.linkedin.com/in/akhila630" target="_blank"
+                            style="color: var(--text-muted); font-size: 1.2rem;"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="container section-reveal" style="padding: 100px 0;">
+        <div class="text-center" style="margin-bottom: 60px;">
+            <span class="section-badge"
+                style="margin-bottom: 1.5rem; background: rgba(139, 92, 246, 0.1); border-color: rgba(139, 92, 246, 0.2); color: var(--primary);">FREQUENTLY
+                ASKED QUESTIONS</span>
+            <h2 style="font-size: 3.5rem; font-weight: 800; margin-bottom: 1rem; line-height: 1.2;">Got <span
+                    class="text-gradient">Questions?</span></h2>
+            <p
+                style="font-size: 1.1rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto; line-height: 1.6;">
+                Find answers to common questions about our DSA courses and platform.
+            </p>
+        </div>
+
+        <div class="faq-container" style="max-width: 900px; margin: 0 auto;">
+            <!-- FAQ Item 1 -->
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>What is the duration of the DSA course?</h3>
+                    <i class="fas fa-plus faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Our comprehensive DSA course is designed as a self-paced program spanning 4 phases. Most students
+                        complete the entire curriculum in 3-6 months, depending on their prior experience and time
+                        commitment. You get lifetime access, so you can learn at your own pace without any time
+                        pressure.</p>
+                </div>
+            </div>
+
+            <!-- FAQ Item 2 -->
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>Do I need prior programming experience?</h3>
+                    <i class="fas fa-plus faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Basic programming knowledge in at least one language (Python, Java, or C++) is recommended. You
+                        should be comfortable with fundamental concepts like variables, loops, and functions. Our Phase
+                        01 starts with foundations, making it accessible for beginners while still valuable for
+                        experienced developers.</p>
+                </div>
+            </div>
+
+            <!-- FAQ Item 3 -->
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>What programming languages are supported?</h3>
+                    <i class="fas fa-plus faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>All solutions and code examples are provided in three popular languages: Python, Java, and C++.
+                        You can switch between languages based on your preference or interview requirements. The
+                        algorithmic concepts remain the same across all languages.</p>
+                </div>
+            </div>
+
+            <!-- FAQ Item 4 -->
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>How does the progress tracking work?</h3>
+                    <i class="fas fa-plus faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Each student has a personalized dashboard that tracks your progress across all topics and
+                        questions. When you mark a problem as solved, it's saved to your account. You can see completion
+                        percentages, difficulty breakdowns, and your overall progress through the curriculum at any
+                        time.</p>
+                </div>
+            </div>
+
+            <!-- FAQ Item 5 -->
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>Are the problems from real interviews?</h3>
+                    <i class="fas fa-plus faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes! Our curriculum includes 500+ curated problems sourced from actual technical interviews at
+                        FAANG companies (Facebook/Meta, Amazon, Apple, Netflix, Google) and other top tech companies.
+                        Each problem is linked to LeetCode for practice and verification.</p>
+                </div>
+            </div>
+
+            <!-- FAQ Item 6 -->
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>What makes AIONYX different from other platforms?</h3>
+                    <i class="fas fa-plus faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>AIONYX focuses on pattern-based learning rather than random problem-solving. Our structured
+                        4-phase curriculum ensures you understand the fundamental architecture of algorithms. We provide
+                        visual explanations, multiple language support, personalized progress tracking, and a beautiful,
+                        modern learning interface—all for a one-time payment with lifetime access.</p>
+                </div>
+            </div>
+
+            <!-- FAQ Item 7 -->
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>Is there any support or mentorship available?</h3>
+                    <i class="fas fa-plus faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes! You get access to our exclusive Discord community with 10,000+ engineers, where you can ask
+                        questions, participate in code reviews, and join system design discussions. Our trainers are
+                        active in the community and provide guidance on complex topics.</p>
+                </div>
+            </div>
+
+            <!-- FAQ Item 8 -->
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <h3>What is the pricing model?</h3>
+                    <i class="fas fa-plus faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>AIONYX offers a one-time payment of $50 for lifetime access to the entire platform. No monthly
+                        subscriptions, no hidden fees. You get access to all 500+ problems, video walkthroughs,
+                        solutions in multiple languages, and all future updates—forever.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        .faq-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .faq-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .faq-item:hover {
+            background: rgba(139, 92, 246, 0.15);
+            /* Purple tint */
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 4px 20px rgba(139, 92, 246, 0.2);
+            /* Glow effect */
+        }
+
+        .faq-item.active {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(236, 72, 153, 0.05));
+            border-color: rgba(139, 92, 246, 0.5);
+            box-shadow: 0 10px 30px -5px rgba(139, 92, 246, 0.2), 0 0 15px rgba(139, 92, 246, 0.1) inset;
+            transform: scale(1.02);
+        }
+
+        .faq-question {
+            padding: 1.25rem 1.75rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+            transition: all 0.3s ease;
+            user-select: none;
+        }
+
+        .faq-question h3 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin: 0;
+            flex: 1;
+            letter-spacing: 0.01em;
+        }
+
+        .faq-icon {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0.7;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .faq-item:hover .faq-icon {
+            color: var(--primary);
+            background: rgba(139, 92, 246, 0.1);
+            opacity: 1;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+            color: var(--primary);
+            background: rgba(139, 92, 246, 0.1);
+            opacity: 1;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 0 1.75rem;
+            opacity: 0;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            /* Restrict max height */
+            padding: 0 1.75rem 1.5rem 1.75rem;
+            opacity: 1;
+        }
+
+        .faq-answer p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 0.95rem;
+            margin: 0;
+            padding-top: 0.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        @media (max-width: 768px) {
+            .faq-question {
+                padding: 1rem 1.25rem;
+            }
+
+            .faq-question h3 {
+                font-size: 1rem;
+            }
+
+            .faq-item.active .faq-answer {
+                padding: 0 1.25rem 1.25rem 1.25rem;
+            }
+        }
+    </style>
+
+    <script>
+        function toggleFAQ(element) {
+            const faqItem = element.parentElement;
+            const isActive = faqItem.classList.contains('active');
+
+            // Close all FAQ items
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Open clicked item if it wasn't active
+            if (!isActive) {
+                faqItem.classList.add('active');
+            }
+        }
+    </script>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- Brand -->
+                <div class="footer-brand">
+                    <a href="/" class="logo">
+                        <i class="fas fa-code"></i>
+                        <span class="logo-text">AIONYX</span>
+                    </a>
+                    <p style="color: var(--text-secondary); line-height: 1.7; margin-bottom: 2rem; margin-top: 1rem;">
+                        Empowering developers to master coding interviews with AI-powered learning and expert guidance.
+                    </p>
+                    <div class="footer-social">
+                        <a href="https://www.linkedin.com/company/algoorbit/" target="_blank" class="social-link"><i
+                                class="fab fa-linkedin-in"></i></a>
+                        <a href="https://www.instagram.com/algoorbit_official/" target="_blank" class="social-link"><i
+                                class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/people/Aionyx-AI/pfbid026ZtArzFeEPxSGu9tgG6QXsxkiYUmw4LMGqCgV87sP3ufxCVPPv7BFCoxc5jF7JvMl/"
+                            target="_blank" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.whatsapp.com/channel/0029VbBktvfAYlUS6kToth1B" target="_blank"
+                            class="social-link"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <!-- Platform -->
+                <div class="footer-section">
+                    <h4>Platform</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Problems</a></li>
+                        <li><a href="#">Resources</a></li>
+                    </ul>
+                </div>
+
+                <!-- Company -->
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="about">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Legal -->
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                        <li><a href="#">GDPR</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 AIONYX. All rights reserved. Built for developers.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/theme.js"></script>
+    <script src="js/hero-animation.js"></script>
+</body>
+
+</html>

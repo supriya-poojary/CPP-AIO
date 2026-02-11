@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Overview - AIONYX</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Theme CSS -->
+    <link rel="stylesheet" href="/css/theme.css">
+
+    <style>
+        body {
+            background: var(--background);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+
+        .overview-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        /* Hero Section */
+        .course-hero {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(236, 72, 153, 0.1));
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 3rem;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        @media (max-width: 992px) {
+            .course-hero {
+                grid-template-columns: 1fr;
+                padding: 2rem;
+                text-align: center;
+            }
+        }
+
+        .hero-info h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--text-primary), var(--text-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-info p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        @media (max-width: 992px) {
+            .hero-info p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        @media (max-width: 992px) {
+            .hero-stats {
+                justify-content: center;
+            }
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        @media (max-width: 992px) {
+            .hero-actions {
+                justify-content: center;
+            }
+        }
+
+        .btn-large {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            box-shadow: var(--glow-primary);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.4);
+        }
+
+        .hero-visual {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-visual img {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-xl);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Mobile Specific Adjustments */
+        @media (max-width: 480px) {
+            .overview-container {
+                padding: 1rem;
+            }
+
+            .hero-info h1 {
+                font-size: 2rem;
+            }
+
+            .hero-info p {
+                font-size: 0.95rem;
+            }
+
+            .hero-stats {
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+
+            .stat-value {
+                font-size: 1.2rem;
+            }
+
+            .btn-large {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.95rem;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .course-hero {
+                padding: 1.5rem;
+            }
+
+            .lesson-item {
+                padding: 1rem;
+                gap: 1rem;
+            }
+
+            .lesson-title {
+                font-size: 1rem;
+            }
+
+            .lesson-index {
+                width: 28px;
+                height: 28px;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Lesson Track */
+        .track-section h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            padding-left: 10px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .lesson-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            position: relative;
+        }
+
+        .lesson-list::before {
+            content: '';
+            position: absolute;
+            left: 35px;
+            top: 40px;
+            bottom: 40px;
+            width: 2px;
+            background: var(--border);
+            z-index: 1;
+        }
+
+        .lesson-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.25rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .lesson-item:hover {
+            transform: translateX(10px);
+            border-color: var(--primary);
+            background: var(--surface-hover);
+        }
+
+        .lesson-index {
+            width: 32px;
+            height: 32px;
+            background: var(--surface-elevated);
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .lesson-item.completed .lesson-index {
+            background: var(--success);
+            border-color: var(--success);
+            color: white;
+        }
+
+        .lesson-item.active .lesson-index {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .lesson-info {
+            flex: 1;
+        }
+
+        .lesson-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .lesson-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-locked {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+
+        .status-current {
+            background: rgba(139, 92, 246, 0.1);
+            color: var(--primary);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+        }
+
+        .status-completed {
+            background: rgba(34, 197, 94, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+        }
+
+        .lesson-icon {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+        }
+
+        .lesson-item.completed .lesson-icon {
+            color: var(--success);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="/student-dashboard" class="logo">
+            <i class="fas fa-code"></i>
+            <span class="logo-text">AIONYX</span>
+        </a>
+        <div class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="/student-courses" class="btn btn-ghost">My Courses</a>
+            <button id="logoutBtn" class="btn btn-ghost">Logout</button>
+        </div>
+    </nav>
+
+
+    <div class="overview-container">
+        <!-- Hero Section -->
+        <section class="course-hero">
+            <div class="hero-info" id="courseHeroInfo">
+                <div class="stat-label" style="color: var(--primary); margin-bottom: 0.5rem; font-weight: 700;">LEARN
+                    C++ MASTER CLASS</div>
+                <h1 id="courseTitle">Loading...</h1>
+                <p id="courseDesc">Master C++ from fundamentals to advanced object-oriented programming with our
+                    interactive track. Build real-world logic and solve complex problems.</p>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-value" id="totalLessons">--</span>
+                        <span class="stat-label">Lessons</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="completionPct">0%</span>
+                        <span class="stat-label">Progress</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">Beginner</span>
+                        <span class="stat-label">Level</span>
+                    </div>
+                </div>
+
+                <div class="hero-actions">
+                    <a href="#" id="resumeBtn" class="btn-large btn-primary">
+                        <i class="fas fa-play"></i> RESUME LEARNING
+                    </a>
+                    <a href="/quiz?id=1" id="quizBtn" class="btn-large"
+                        style="background: rgba(139, 92, 246, 0.1); border: 1px solid var(--primary); color: var(--primary);">
+                        <i class="fas fa-tasks"></i> TAKE ASSESSMENT
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&q=80&w=1000"
+                    alt="C++ Mastery">
+            </div>
+        </section>
+
+        <!-- Track Section -->
+        <section class="track-section">
+            <h2>Course Track</h2>
+            <div class="lesson-list" id="lessonContainer">
+                <!-- Skeleton Loader -->
+                <div class="lesson-item" style="opacity: 0.5;">
+                    <div class="lesson-index">1</div>
+                    <div class="lesson-info">
+                        <div class="lesson-title">Loading Track...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="/js/theme.js"></script>
+    <script src="/js/course-overview.js"></script>
+</body>
+
+</html>
